@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cadouri educative pe vârste pentru copii de 3–12 ani, comparate sincer, cu bune și rele.">
+<title>Cadouri educative pe vârste, 3–12 ani | Raftul Curios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday gift guide for parents and grandparents: warm, honest, practical
+   IDEA a lab notebook shelf: each gift tested on paper, with pros, cons and the right age
+   PICTURE the age ruler (3 to 12 years) with each gift placed on its age span, drawn large
+   COLOUR white ground, deep lab green #0f5b4e, warm orange #f2811d, paper #fbf6ec
+   TYPE Fredoka titles, Nunito text
+   LAYOUT laptop: title + age ruler across, then filter and cards in 3 columns; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1714);--ink:light-dark(#14211e,#e8f1ee);--soft:light-dark(#4f625d,#a7bbb5);--lab:light-dark(#0f5b4e,#5cc2a9);--labDeep:light-dark(#0c4a40,#0f2f29);--hot:#f2811d;--paper:light-dark(#fbf6ec,#12241f);--line:light-dark(#e3e8e6,#24403a);--card:light-dark(#ffffff,#10201c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:16px}
+h3{font-size:21px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px)}
+.nav{border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;flex-wrap:wrap}
+.logo{font:600 22px Fredoka,sans-serif;color:var(--lab);text-decoration:none}
+.disc{font-size:14px;color:var(--soft)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lead{font-size:18px;color:var(--soft);margin:14px 0 0;max-width:56ch}
+.meta{margin-top:16px;font-size:14px;color:var(--soft)}
+.ruler{background:var(--paper);border-radius:20px;padding:20px 20px 14px}
+.ruler h3{font-size:17px;margin-bottom:12px}
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.row b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{position:relative;height:22px;background:light-dark(#efe7d8,#1b332d);border-radius:99px}
+.span{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--lab)}
+.span.hot{background:var(--hot)}
+.scale{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;margin-top:6px;font-size:13px;color:var(--soft)}
+.ticks{display:flex;justify-content:space-between}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--lab);border-color:var(--lab);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.ph{position:relative;background:#fff;aspect-ratio:1}
+.ph img{width:100%;height:100%;object-fit:contain}
+.age{position:absolute;left:12px;top:12px;background:var(--lab);color:#fff;font-weight:800;font-size:14px;padding:5px 11px;border-radius:99px}
+.pick{position:absolute;right:12px;top:12px;background:var(--hot);color:#fff;font-weight:800;font-size:13px;padding:5px 11px;border-radius:99px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.brand{font-size:13px;font-weight:800;color:var(--lab)}
+.for{margin:0;color:var(--soft)}
+.pc{display:grid;gap:6px;font-size:15px;margin:0;padding:0;list-style:none}
+.pc li{display:grid;grid-template-columns:22px 1fr;gap:6px}
+.pc .p::before{content:"+";color:var(--lab);font-weight:800}
+.pc .m::before{content:"–";color:var(--hot);font-weight:800}
+.buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+.price{font:600 22px Fredoka,sans-serif;white-space:nowrap}
+.price small{font:600 13px Nunito,sans-serif;color:var(--soft);display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--hot);color:#fff;text-decoration:none;font-weight:800}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:700}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tip{background:var(--paper);border-radius:18px;padding:18px}
+.tip p{margin:8px 0 0;color:var(--soft)}
+.internal{background:var(--labDeep);color:#e6f3ef}
+.internal h2,.internal h3{color:#fff}
+.internal .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.internal table{min-width:0}
+.internal th{color:#a9d6c9}
+.internal th,.internal td{border-color:#2c6458}
+.internal ol{padding-left:20px;margin:0}
+.internal li{margin:6px 0}
+.internal a{color:#ffd2a6}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{padding-block:22px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tips{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.head,.internal .two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.row,.scale{grid-template-columns:7.5em minmax(0,1fr)}.disc{display:none}}
+@media(prefers-reduced-motion:no-preference){.span{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap"><a class="logo" href="index.html">Raftul Curios</a><span class="disc"><a href="despre.html">Despre</a> · <a href="confidentialitate.html">Confidențialitate</a></span></div></div>
+
+<main>
+<section class="band"><div class="wrap head">
+  <div>
+    <h1>6 cadouri de știință care nu ajung în sertar, pe vârste</h1>
+    <p class="lead">Am ales jucării de la mărci europene cunoscute, care se joacă și după prima seară. Pentru fiecare îți spunem pentru ce copil e potrivită și ce nu îți place la ea.</p>
+    <p class="meta">Actualizat pe 5 decembrie 2026 · Prețurile se schimbă des, verifică-le la magazin</p>
+  </div>
+  <div class="ruler" aria-label="Vârsta potrivită pentru fiecare cadou">
+    <h3>Pentru ce vârstă e fiecare</h3>
+    <div class="rows" id="rows"></div>
+    <div class="scale"><span></span><div class="ticks"><span>3 ani</span><span>6</span><span>9</span><span>12 ani</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="filters" role="group" aria-label="Filtrează după vârstă">
+    <button type="button" data-f="all" aria-pressed="true">Toate</button>
+    <button type="button" data-f="3" aria-pressed="false">3–5 ani</button>
+    <button type="button" data-f="6" aria-pressed="false">6–8 ani</button>
+    <button type="button" data-f="9" aria-pressed="false">9–12 ani</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Pe scurt, unul lângă altul</h2>
+  <div class="scroll"><table id="cmp"><thead><tr><th>Cadou</th><th>Vârstă</th><th>Limbă</th><th>Baterii</th><th>Joacă singur?</th><th style="text-align:right">De la</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Cum alegi fără să greșești</h2>
+  <div class="tips">
+    <div class="tip"><h3>Uită-te la vârsta de pe cutie</h3><p>Un kit prea greu îl descurajează pe copil. Dacă e la limită, alege varianta pentru vârsta mai mică.</p></div>
+    <div class="tip"><h3>Verifică limba</h3><p>Multe jucării cu voce vorbesc doar engleză. Merge bine dacă un adult stă alături sau dacă copilul învață deja engleză.</p></div>
+    <div class="tip"><h3>Cumpără și bateriile</h3><p>Globul și corpul uman au nevoie de 3 baterii AA. Pune-le în pachet, ca darul să meargă din prima.</p></div>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">Raftul Curios · ghiduri de cadouri educative. Unele linkuri sunt de afiliere: dacă cumperi prin ele, primim un mic comision, fără cost în plus pentru tine. · <a href="despre.html">Despre noi</a> · <a href="confidentialitate.html">Politica de confidențialitate</a></div></footer>
+
+<script>
+{
+const items=[
+ {id:"mag",img:"magformers.jpg",name:"Magformers Basic Plus, 30 de piese",brand:"Magformers · Belgia",min:3,max:8,pick:"Pentru cei mici",price:211,
+  for:"Pentru copilul de 3–8 ani care construiește turnuri din orice.",
+  p:["Piesele se prind singure, din orice parte, fără să se dărâme","Construiește forme 3D: casă, piramidă, minge"],
+  m:["30 de piese se termină repede; cei mari vor un set mai mare"],lang:"Fără text",bat:"Nu",solo:"Da"},
+ {id:"glob",img:"glob.jpg",name:"Glob interactiv Pământul",brand:"Science Can · Germania",min:6,max:12,pick:"Cel mai „wow”",price:284,
+  for:"Pentru copilul care întreabă ce e în mijlocul Pământului.",
+  p:["Se deschide până la miez, care se aprinde","12 carduri și joc cu 48 de întrebări"],
+  m:["Vocea vorbește doar engleză și franceză","3 baterii AA, nu sunt incluse"],lang:"EN, FR",bat:"3 × AA",solo:"Cu un adult"},
+ {id:"anat",img:"anatomie.jpg",name:"Corpul uman interactiv",brand:"Science Can · Germania",min:6,max:12,pick:"",price:242,
+  for:"Pentru viitorul doctor care vrea să știe unde e inima.",
+  p:["15 organe care se scot și se pun la loc","Se rotește, vezi corpul din toate părțile"],
+  m:["Ghidul audio e doar în engleză","3 baterii AA, nu sunt incluse"],lang:"EN",bat:"3 × AA",solo:"Cu un adult"},
+ {id:"stele",img:"stele.jpg",name:"Stellarscope, harta cerului în buzunar",brand:"Navir · Italia",min:6,max:12,pick:"",price:191,
+  for:"Pentru serile de vară sau de tabără, cu un părinte alături.",
+  p:["Arată stelele pentru orice zi și oră din an","Fabricat în Italia, mic, încape în rucsac"],
+  m:["Se folosește noaptea, afară; nu e jucărie de cameră","E nevoie de răbdare ca să găsești constelațiile"],lang:"Simboluri",bat:"Lanterna inclusă",solo:"Cu un adult"},
+ {id:"micro",img:"microscop.jpg",name:"Microscop 1600 cu laborator",brand:"Science Can · Germania",min:8,max:12,pick:"Cel mai cerut",price:238,
+  for:"Pentru copilul care vrea să vadă ce e într-o picătură de apă.",
+  p:["Mărește până la 1600× și are lumină LED","Suport pentru telefon: face poze la ce vede"],
+  m:["Mostrele se termină; adaugă frunze, sare, păr din casă"],lang:"Manual în română",bat:"Vezi cutia",solo:"Da, de la 9–10 ani"},
+ {id:"mec",img:"mecanica.jpg",name:"Kit Inginerie mecanică, 26 de modele",brand:"Thames & Kosmos · Anglia",min:8,max:12,pick:"",price:227,
+  for:"Pentru constructorul care a terminat cu LEGO-ul simplu.",
+  p:["132 de piese, 26 de mașini simple: scripete, pârghie, roți dințate","Premiul Parents’ Choice Gold 2019"],
+  m:["Cutia e în engleză; vânzătorul are manualul de descărcat","Piese mici, nu pentru frați sub 8 ani"],lang:"EN",bat:"Nu",solo:"Da"}
+];
+const pos=a=>((a-3)/9*100).toFixed(1);
+document.getElementById("rows").innerHTML=items.map(i=>`<div class="row"><b title="${i.name}">${i.name.split(",")[0]}</b><div class="track"><span class="span${i.pick?" hot":""}" style="left:${pos(i.min)}%;width:${pos(i.max)-pos(i.min)}%"></span></div></div>`).join("");
+const grid=document.getElementById("grid");
+grid.innerHTML=items.map(i=>`<article class="card" data-min="${i.min}" data-max="${i.max}">
+ <div class="ph"><img src="img/${i.img}" alt="${i.name}" loading="lazy"><span class="age">${i.min}–${i.max} ani</span>${i.pick?`<span class="pick">${i.pick}</span>`:""}</div>
+ <div class="body"><div class="brand">${i.brand}</div><h3>${i.name}</h3><p class="for">${i.for}</p>
+ <ul class="pc">${i.p.map(x=>`<li class="p"><span>${x}</span></li>`).join("")}${i.m.map(x=>`<li class="m"><span>${x}</span></li>`).join("")}</ul>
+ <div class="buy"><div class="price"><small>de la aprox.</small>${i.price} lei</div><a class="btn" href="https://www.emag.ro/search/${encodeURIComponent(i.name.split(",")[0])}" rel="sponsored noopener">Vezi prețul</a></div></div></article>`).join("");
+document.querySelector("#cmp tbody").innerHTML=items.map(i=>`<tr><td>${i.name}</td><td>${i.min}–${i.max} ani</td><td>${i.lang}</td><td>${i.bat}</td><td>${i.solo}</td><td class="n">${i.price} lei</td></tr>`).join("");
+const btns=[...document.querySelectorAll(".filters button")];
+const rng={"3":[3,5],"6":[6,8],"9":[9,12]};
+btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.setAttribute("aria-pressed",x===b));const f=b.dataset.f;grid.querySelectorAll(".card").forEach(c=>{if(f==="all"){c.hidden=false;return}const [a,z]=rng[f];c.hidden=!(+c.dataset.min<=z&&+c.dataset.max>=a)})}));
+}
+</script>
+</body>
+</html>
