@@ -23,7 +23,7 @@ h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:800;line-height:1.0
 h1{font-size:clamp(32px,4.4vw,50px)}
 h2{font-size:clamp(26px,3vw,34px);margin-bottom:16px}
 h3{font-size:21px}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.wrap{max-width:1680px;margin:0 auto;padding-inline:max(4vw,16px)}
 .band{padding-block:clamp(28px,4vw,56px)}
 .nav{border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;flex-wrap:wrap}
@@ -34,7 +34,7 @@ h3{font-size:21px}
 .soon a,footer a{color:var(--lab)}
 .btn.off{background:var(--line);color:var(--soft);cursor:default}
 footer p{margin:4px 0}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
 .lead{font-size:18px;color:var(--soft);margin:14px 0 0;max-width:56ch}
 .meta{margin-top:16px;font-size:14px;color:var(--soft)}
 .ruler{background:var(--paper);border-radius:20px;padding:20px 20px 14px}
@@ -51,7 +51,7 @@ footer p{margin:4px 0}
 .filters button{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--lab);border-color:var(--lab);color:#fff}
 button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .card[hidden]{display:none}
 .ph{position:relative;background:#fff;aspect-ratio:1}
@@ -126,11 +126,44 @@ details p{margin:8px 0 0;color:var(--soft)}
 .sum .tot{font-size:19px;font-weight:800}
 .gift{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:var(--paper);border-radius:12px;padding:10px 12px}
 .gift input{width:20px;height:20px;margin-top:2px}
+
+/* hero slider, full width */
+.hero{position:relative;background:linear-gradient(120deg,var(--labDeep),var(--lab));color:#fff;overflow:hidden}
+.slides{position:relative;min-height:clamp(360px,42vw,520px)}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4vw;padding-block:clamp(24px,4vw,56px);padding-inline:max(4vw,16px,calc((100% - 1680px)/2 + 4vw));opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .7s ease,transform .7s ease,visibility .7s}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide h2{color:#fff;font-size:clamp(30px,4.2vw,58px);margin:10px 0 14px}
+.slide p{font-size:clamp(16px,1.4vw,20px);margin:0 0 22px;color:#d9efe9;max-width:40ch}
+.slide .kick{display:inline-block;background:var(--hot);padding:5px 12px;border-radius:99px;font-weight:800;font-size:14px}
+.slide img{width:100%;max-height:clamp(260px,34vw,440px);object-fit:contain;background:#fff;border-radius:28px;padding:16px;box-shadow:0 30px 60px rgb(0 0 0/.25)}
+.slide .btn{font-size:17px;min-height:52px;padding:0 26px}
+.slide .was{margin-left:12px;font-weight:800;font-size:20px}
+.dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
+.dots button{width:12px;height:12px;border-radius:99px;border:0;background:rgb(255 255 255/.45);cursor:pointer;transition:width .3s,background .3s;padding:0}
+.dots button[aria-current=true]{width:34px;background:#fff}
+/* motion */
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgb(15 91 78/.16)}
+.ph img{transition:transform .5s ease}
+.card:hover .ph img{transform:scale(1.06)}
+.btn,.with button,.cartbtn,.filters button{transition:transform .15s ease,filter .2s,background .2s}
+.btn:hover{filter:brightness(1.08)}.btn:active,.with button:active{transform:scale(.96)}
+.pack{transition:transform .25s ease,border-color .25s}
+.pack:hover{transform:translateY(-4px);border-color:var(--hot)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.drawer{transition:background .3s}
+.panel{transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.drawer.open .panel{transform:none}
+.cnt.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.5)}}
+@media(max-width:760px){.slide{grid-template-columns:minmax(0,1fr);text-align:center;padding-bottom:44px}.slide img{max-height:200px;order:-1}.slide p{margin-inline:auto}.slides{min-height:600px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
 footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 footer .wrap{padding-block:22px}
-@media(max-width:960px){.grid,.packs,.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.tips{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.packs,.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.tips{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.head,.internal .two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.grid,.packs{grid-template-columns:minmax(0,1fr)}.row,.scale{grid-template-columns:7.5em minmax(0,1fr)}.disc{display:none}}
+@media(max-width:600px){.packs{grid-template-columns:minmax(0,1fr)}.row,.scale{grid-template-columns:7.5em minmax(0,1fr)}.disc{display:none}}
 @media(prefers-reduced-motion:no-preference){.span{transition:opacity .2s}}
 </style>
 </head>
@@ -139,6 +172,7 @@ footer .wrap{padding-block:22px}
 <div class="nav"><div class="wrap"><a class="logo" href="index.html">Raftul Curios</a><div class="navr"><span class="disc"><a href="#pachete">Pachete</a> · <a href="#intrebari">Întrebări</a> · <a href="livrare-retur.html">Livrare și retur</a> · <a href="despre.html">Despre</a> · <a href="https://www.facebook.com/profile.php?id=61597194361920">Contact</a></span><button type="button" class="cartbtn" id="openCart" aria-label="Deschide coșul">Coș <span class="cnt" id="cnt">0</span></button></div></div></div>
 
 <main>
+<section class="hero" aria-roledescription="carusel" aria-label="Recomandări"><div class="slides" id="slides"></div><div class="dots" id="dots"></div></section>
 <section class="band"><div class="wrap head">
   <div>
     <h1>Jucării de știință care nu ajung în sertar, alese pe vârste</h1>
@@ -180,7 +214,7 @@ footer .wrap{padding-block:22px}
   <div class="tips">
     <div class="tip"><h3>Uită-te la vârsta de pe cutie</h3><p>Un kit prea greu îl descurajează pe copil. Dacă e la limită, alege varianta pentru vârsta mai mică.</p></div>
     <div class="tip"><h3>Verifică limba</h3><p>Multe jucării cu voce vorbesc doar engleză. Merge bine dacă un adult stă alături sau dacă copilul învață deja engleză.</p></div>
-    <div class="tip"><h3>Cumpără și bateriile</h3><p>Globul și corpul uman au nevoie de 3 baterii AA. Pune-le în pachet, ca darul să meargă din prima.</p></div>
+    <div class="tip"><h3>Cumpără și bateriile</h3><p>Globul, corpul uman și kiturile miniMINT au nevoie de baterii AA, care nu sunt incluse. Ia-le odată cu darul, ca să meargă din prima.</p></div>
   </div>
 </div></section>
 
@@ -254,6 +288,22 @@ const items=[
   for:"Pentru copilul care vrea să vadă craterele Lunii cu ochii lui.",
   p:["Mărire 20×, 40× și 60×, trepied reglabil din aluminiu","Adaptor de telefon: faci poze la Lună"],
   m:["Arată bine Luna și peisajele; planetele apar mici","E mare, are nevoie de loc"],lang:"Vezi cutia",bat:"Nu",solo:"Cu un adult"},
+ {id:"harta",img:"https://c.cdnmp.net/708224949/p/m/8/joc-educativ-harta-celesta-moulin-roty~20208.jpg",name:"Harta cerului pentru copii",brand:"Moulin Roty · Franța",min:5,max:12,pick:"40 de lei",price:40,
+  for:"Mic cadou pentru seri sub cerul liber, bun lângă un telescop.",
+  p:["O ții spre nord și vezi ce constelații sunt pe cer","20 × 20 cm, ușoară, încape în rucsac"],
+  m:["E din carton: nu se udă și nu se spală"],lang:"Simboluri",bat:"Nu",solo:"Cu un adult"},
+ {id:"nova",img:"https://c.cdnmp.net/708224949/p/m/1/kit-stem-stem-proiector-de-stele-din-lemn-minimint-nova-glow~100260231.jpg",name:"Proiector de stele din lemn (miniMINT Nova Glow)",brand:"Fischertechnik · Germania",min:8,max:12,pick:"",price:69,
+  for:"Copilul își construiește singur lampa cu stele pentru noptieră.",
+  p:["Cel mai ușor kit din gamă, bun ca prim circuit cu lumină","Lemn certificat, se poate picta"],
+  m:["2 baterii AA, nu sunt incluse","Piese mici, cere un adult la montaj"],lang:"Instrucțiuni desenate",bat:"2 × AA",solo:"Da"},
+ {id:"orbit",img:"https://c.cdnmp.net/708224949/p/m/5/kit-stem-sistem-solar-din-lemn-cu-mecanism-de-orbite-minimint-orbit~100259925.jpg",name:"Sistem solar din lemn cu roți dințate (miniMINT Orbit Lab)",brand:"Fischertechnik · Germania",min:8,max:12,pick:"",price:69,
+  for:"Pentru copilul care învață despre planete la școală.",
+  p:["Construiește Soarele și două planete care se rotesc","Vezi cum roțile dințate mișcă planetele"],
+  m:["2 baterii AA, nu sunt incluse","Nivel mediu: bun după un prim kit"],lang:"Instrucțiuni desenate",bat:"2 × AA",solo:"Da, de la 9–10 ani"},
+ {id:"insect",img:"https://c.cdnmp.net/708224949/p/m/0/kit-stem-microscop-si-acvariu-portabil-topbright~100224750.jpg",name:"Cutie de observat insecte, cu lupă și mâner",brand:"TopBright ScienceCan",min:3,max:10,pick:"",price:119,
+  for:"Pentru cei mici care aduc acasă gâze, melci și mormoloci.",
+  p:["Pereți transparenți, se vede din toate părțile","Capacul are lupă și găuri de aer"],
+  m:["Nu e microscop: mărește puțin, ca o lupă","Vietățile se dau drumul înapoi după joacă"],lang:"Fără text",bat:"Nu",solo:"Da"},
  {id:"buz",img:"https://c.cdnmp.net/708224949/p/m/8/microscop-de-buzunar-moulin-roty~100174908.jpg",name:"Microscop de buzunar cu lumină, până la 160×",brand:"Moulin Roty · Franța",min:7,max:12,pick:"Sub 80 de lei",price:79,
   for:"Pentru plimbări în parc: insecte, frunze, nisip văzute de aproape.",
   p:["Încape în buzunar, are lumină LED","Arată frumos, design francez"],
@@ -266,7 +316,7 @@ const lei=n=>(Math.round(n*100)/100).toLocaleString("ro-RO",{minimumFractionDigi
 const byId=Object.fromEntries(items.map(i=>[i.id,i]));
 const src=i=>i.img.startsWith("http")?i.img:"img/"+i.img;
 const short=i=>i.name.split(/[,(:]/)[0].trim();
-const rel={mag:"rach",glob:"stele",anat:"micro",stele:"tel",micro:"buz",mec:"salt",salt:"luna",luna:"salt",rach:"luna",chim:"chimtk",chimtk:"chim",circ:"salt",tel:"stele",buz:"micro"};
+const rel={mag:"insect",glob:"orbit",anat:"micro",stele:"harta",micro:"buz",mec:"salt",salt:"nova",luna:"nova",rach:"luna",chim:"chimtk",chimtk:"chim",circ:"nova",tel:"harta",buz:"insect",harta:"stele",nova:"orbit",orbit:"nova",insect:"buz"};
 const withHtml=i=>{const r=byId[rel[i.id]];return `<div class="with"><img src="${src(r)}" alt="" loading="lazy"><span>Merge bine cu: <b>${short(r)}</b>, ${r.price} lei</span><button type="button" data-add="${r.id}" aria-label="Adaugă ${short(r)} în coș">+ Adaugă</button></div>`};
 const packs=[
  {id:"p-cerc",name:"Micul cercetător",ids:["micro","buz"],why:"Microscopul mare pentru acasă, cel de buzunar pentru parc."},
@@ -303,9 +353,30 @@ document.querySelector("#cmp tbody").innerHTML=items.map(i=>`<tr><td>${i.name}</
 const btns=[...document.querySelectorAll(".filters button")];
 const rng={"3":[3,5],"6":[6,8],"9":[9,12]};
 btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.setAttribute("aria-pressed",x===b));const f=b.dataset.f;grid.querySelectorAll(".card").forEach(c=>{if(f==="all"){c.hidden=false;return}const [a,z]=rng[f];c.hidden=!(+c.dataset.min<=z&&+c.dataset.max>=a)})}));
+const slidesData=[
+ {id:"tel",kick:"Cel mai mare cadou",t:"Craterele Lunii, văzute cu ochii lui",d:"Telescop de 61 mm, cu trepied și adaptor pentru telefon. Pune lângă el harta cerului și ai un cadou complet."},
+ {id:"glob",kick:"Cel mai „wow”",t:"Un glob care se deschide până la miez",d:"Pământul pe straturi, cu miez care se aprinde, 12 carduri și un joc cu întrebări."},
+ {id:"chimtk",kick:"Instrucțiuni în română",t:"Slime care strălucește în întuneric",d:"Chimie adevărată, pe înțelesul unui copil de 8 ani, cu un adult alături."},
+ {id:"nova",kick:"Doar 69 de lei",t:"Lampa cu stele, construită de copil",d:"Kit din lemn, ușor de montat, pe care îl poate picta. Bun ca mic cadou."}
+];
+const slides=document.getElementById("slides"),dots=document.getElementById("dots");
+slides.innerHTML=slidesData.map((x,k)=>{const i=byId[x.id];return `<div class="slide${k?"":" on"}" role="group" aria-roledescription="slide" aria-label="${k+1} din ${slidesData.length}"><div><span class="kick">${x.kick}</span><h2>${x.t}</h2><p>${x.d}</p><button type="button" class="btn" data-add="${i.id}">Adaugă în coș</button><span class="was">${i.price} lei</span></div><img src="${src(i)}" alt="${i.name}"></div>`}).join("");
+dots.innerHTML=slidesData.map((x,k)=>`<button type="button" aria-label="Arată recomandarea ${k+1}" aria-current="${!k}"></button>`).join("");
+let cur=0,timer;const go=n=>{const S=slides.children,D=dots.children;S[cur].classList.remove("on");D[cur].setAttribute("aria-current","false");cur=(n+S.length)%S.length;S[cur].classList.add("on");D[cur].setAttribute("aria-current","true")};
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const play=()=>{clearInterval(timer);if(!still)timer=setInterval(()=>go(cur+1),5500)};
+[...dots.children].forEach((b,k)=>b.onclick=()=>{go(k);play()});
+slides.parentElement.addEventListener("mouseenter",()=>clearInterval(timer));slides.parentElement.addEventListener("mouseleave",play);
+slides.parentElement.addEventListener("focusin",()=>clearInterval(timer));
+play();
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(()=>{t.classList.remove("reveal","in");t.style.transitionDelay=""},900)}}),{rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".card,.pack,.tip,.trust>div,#cmp,details").forEach((el,k)=>{el.classList.add("reveal");el.style.transitionDelay=(k%4)*60+"ms";io.observe(el)})}
+
 let cart={};try{cart=JSON.parse(localStorage.getItem("rc-cart"))||{}}catch(e){}
 let gift=false;
 const info=id=>packById[id]?{name:"Pachet "+packById[id].name,price:packById[id].price,img:src(byId[packById[id].ids[0]])}:{name:byId[id].name,price:byId[id].price,img:src(byId[id])};
+const addons=ids=>{const inCart=new Set(ids.flatMap(id=>packById[id]?packById[id].ids:[id]));const c=items.filter(i=>i.price<=120&&!inCart.has(i.id)).sort((a,b)=>a.price-b.price).slice(0,3);return c.length?`<div><b>Mai adaugă un mic cadou</b><div style="display:grid;gap:8px;margin-top:8px">${c.map(withLine).join("")}</div></div>`:""};
+const withLine=r=>`<div class="with"><img src="${src(r)}" alt="" loading="lazy"><span>${short(r)}, <b>${r.price} lei</b></span><button type="button" data-add="${r.id}" aria-label="Adaugă ${short(r)} în coș">+ Adaugă</button></div>`;
 const save=()=>{try{localStorage.setItem("rc-cart",JSON.stringify(cart))}catch(e){}};
 function render(){
  const ids=Object.keys(cart).filter(id=>cart[id]>0&&(byId[id]||packById[id]));
@@ -317,16 +388,17 @@ function render(){
  const left=FREE-sub;
  body.innerHTML=`<div>${left>0?`Mai adaugă <b>${lei(left)}</b> și transportul e gratuit.`:`<b>Ai transport gratuit.</b>`}<div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div></div>
  ${ids.map(id=>{const x=info(id);return `<div class="line"><img src="${x.img}" alt=""><div><b>${x.name}</b><div class="qty"><button type="button" data-q="${id}" data-d="-1" aria-label="Scade">−</button><span>${cart[id]}</span><button type="button" data-q="${id}" data-d="1" aria-label="Crește">+</button></div></div><b>${lei(x.price*cart[id])}</b></div>`}).join("")}
+ ${addons(ids)}
  <label class="gift"><input type="checkbox" id="giftChk" ${gift?"checked":""}><span><b>Ambalaj cadou cu felicitare, ${lei(GIFT)}</b><br>Hârtie de cadou și o felicitare cu mesajul tău.</span></label>
  <div class="sum"><div><span>Produse</span><span>${lei(sub)}</span></div><div><span>Transport și ambalare</span><span>${ship?lei(ship):"gratuit"}</span></div>${g?`<div><span>Ambalaj cadou</span><span>${lei(g)}</span></div>`:""}<div class="tot"><span>Total</span><span>${lei(sub+ship+g)}</span></div></div>
  <span class="btn off" aria-disabled="true">Comenzile se deschid în ianuarie 2027</span>
  <p style="margin:0;font-size:14px;color:var(--soft)">Vrei să fii anunțat? Scrie-ne pe <a style="color:var(--lab)" href="https://www.facebook.com/profile.php?id=61597194361920">Facebook</a> și îți păstrăm lista.</p>`;
 }
 const drawer=document.getElementById("drawer");
-const openCart=()=>{drawer.hidden=false;document.getElementById("closeCart").focus()};
-const closeCart=()=>{drawer.hidden=true;document.getElementById("openCart").focus()};
+const openCart=()=>{drawer.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>drawer.classList.add("open")));document.getElementById("closeCart").focus()};
+const closeCart=()=>{drawer.classList.remove("open");setTimeout(()=>drawer.hidden=true,still?0:300);document.getElementById("openCart").focus()};
 document.addEventListener("click",e=>{
- const a=e.target.closest("[data-add]");if(a){cart[a.dataset.add]=(cart[a.dataset.add]||0)+1;save();render();openCart();return}
+ const a=e.target.closest("[data-add]");if(a){cart[a.dataset.add]=(cart[a.dataset.add]||0)+1;save();render();const c=document.getElementById("cnt");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");if(drawer.hidden)openCart();return}
  const q=e.target.closest("[data-q]");if(q){cart[q.dataset.q]=Math.max(0,(cart[q.dataset.q]||0)+ +q.dataset.d);save();render();return}
 });
 document.addEventListener("change",e=>{if(e.target.id==="giftChk"){gift=e.target.checked;render()}});
