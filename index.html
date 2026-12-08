@@ -86,23 +86,64 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .internal ol{padding-left:20px;margin:0}
 .internal li{margin:6px 0}
 .internal a{color:#ffd2a6}
+.topbar{background:var(--lab);color:#fff;font-size:14px;font-weight:700;text-align:center;padding:8px 12px}
+.cartbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--lab);background:var(--card);color:var(--lab);font:800 15px Nunito,sans-serif;cursor:pointer}
+.cartbtn .cnt{background:var(--hot);color:#fff;border-radius:99px;min-width:22px;padding:0 6px;font-size:13px;line-height:22px;text-align:center}
+.navr{display:flex;align-items:center;gap:14px}
+.ship{display:block;font:600 13px Nunito,sans-serif;color:var(--soft)}
+.btn{border:0;cursor:pointer;font:800 15px Nunito,sans-serif}
+.with{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:12px;padding:8px 10px;font-size:14px}
+.with img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:8px}
+.with span{flex:1}
+.with button{min-height:36px;padding:0 10px;border-radius:10px;border:2px solid var(--lab);background:transparent;color:var(--lab);font:800 13px Nunito,sans-serif;cursor:pointer;white-space:nowrap}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.trust div{background:var(--paper);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--soft)}
+.trust b{display:block;color:var(--ink);font-size:16px}
+.packs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pack{border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+.pack .imgs{display:flex;gap:6px}
+.pack .imgs img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.pack p{margin:0;font-size:14px;color:var(--soft)}
+.pack .pr{margin-top:auto;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pack .pr b{font-size:21px}.pack .pr s{color:var(--soft)}
+.off5{background:var(--hot);color:#fff;font-weight:800;font-size:13px;padding:3px 9px;border-radius:99px;align-self:flex-start}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:800;cursor:pointer}
+details p{margin:8px 0 0;color:var(--soft)}
+.drawer{position:fixed;inset:0;background:rgb(0 0 0/.45);display:flex;justify-content:flex-end;z-index:20}
+.drawer[hidden]{display:none}
+.panel{background:var(--bg);width:min(420px,100%);height:100%;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.panel header{display:flex;justify-content:space-between;align-items:center}
+.x{min-height:44px;min-width:44px;border:0;background:transparent;color:var(--ink);font-size:26px;cursor:pointer}
+.line{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;font-size:14px}
+.line img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:8px}
+.qty{display:flex;align-items:center;gap:6px;margin-top:4px}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:800}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lab)}
+.sum{display:grid;gap:6px;font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.sum div{display:flex;justify-content:space-between;gap:10px}
+.sum .tot{font-size:19px;font-weight:800}
+.gift{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:var(--paper);border-radius:12px;padding:10px 12px}
+.gift input{width:20px;height:20px;margin-top:2px}
 footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 footer .wrap{padding-block:22px}
-@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tips{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.grid,.packs,.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.tips{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.head,.internal .two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.row,.scale{grid-template-columns:7.5em minmax(0,1fr)}.disc{display:none}}
+@media(max-width:600px){.grid,.packs{grid-template-columns:minmax(0,1fr)}.row,.scale{grid-template-columns:7.5em minmax(0,1fr)}.disc{display:none}}
 @media(prefers-reduced-motion:no-preference){.span{transition:opacity .2s}}
 </style>
 </head>
 <body>
-<div class="nav"><div class="wrap"><a class="logo" href="index.html">Raftul Curios</a><span class="disc"><a href="livrare-retur.html">Livrare și retur</a> · <a href="despre.html">Despre</a> · <a href="https://www.facebook.com/profile.php?id=61597194361920">Contact</a></span></div></div>
+<div class="topbar" id="topbar"></div>
+<div class="nav"><div class="wrap"><a class="logo" href="index.html">Raftul Curios</a><div class="navr"><span class="disc"><a href="#pachete">Pachete</a> · <a href="#intrebari">Întrebări</a> · <a href="livrare-retur.html">Livrare și retur</a> · <a href="despre.html">Despre</a> · <a href="https://www.facebook.com/profile.php?id=61597194361920">Contact</a></span><button type="button" class="cartbtn" id="openCart" aria-label="Deschide coșul">Coș <span class="cnt" id="cnt">0</span></button></div></div></div>
 
 <main>
 <section class="band"><div class="wrap head">
   <div>
     <h1>Jucării de știință care nu ajung în sertar, alese pe vârste</h1>
     <p class="lead">Vindem jucării de știință de la mărci cunoscute, care se joacă și după prima seară. La fiecare îți spunem pentru ce copil e potrivită și ce s-ar putea să nu-ți placă.</p>
-    <p class="soon"><b>Comenzile se deschid în ianuarie 2027.</b> Până atunci, scrie-ne pe <a href="https://www.facebook.com/profile.php?id=61597194361920">Facebook</a> și te anunțăm când poți comanda.</p>
+    <p class="soon"><b>Comenzile se deschid în ianuarie 2027.</b> Poți face deja coșul ca să vezi totalul cu transport. Până atunci, scrie-ne pe <a href="https://www.facebook.com/profile.php?id=61597194361920">Facebook</a> și te anunțăm când poți comanda.</p>
   </div>
   <div class="ruler" aria-label="Vârsta potrivită pentru fiecare cadou">
     <h3>Pentru ce vârstă e fiecare</h3>
@@ -111,6 +152,8 @@ footer .wrap{padding-block:22px}
   </div>
 </div></section>
 
+
+<section class="band" style="padding-top:0"><div class="wrap trust" id="trust"></div></section>
 <section class="band" style="padding-top:0"><div class="wrap">
   <div class="filters" role="group" aria-label="Filtrează după vârstă">
     <button type="button" data-f="all" aria-pressed="true">Toate</button>
@@ -119,6 +162,12 @@ footer .wrap{padding-block:22px}
     <button type="button" data-f="9" aria-pressed="false">9–12 ani</button>
   </div>
   <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="pachete"><div class="wrap">
+  <h2>Pachete gata făcute, cu 5% mai ieftin</h2>
+  <p class="lead" style="margin:-6px 0 18px">Două jucării care merg împreună, alese pentru același copil.</p>
+  <div class="packs" id="packs"></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -135,10 +184,20 @@ footer .wrap{padding-block:22px}
   </div>
 </div></section>
 
+<section class="band" style="padding-top:0" id="intrebari"><div class="wrap">
+  <h2>Întrebări frecvente</h2>
+  <div id="faq"></div>
+</div></section>
+
 </main>
 
 <footer><div class="wrap"><p>Raftul Curios · magazin online de jucării educative. Comenzile se deschid în ianuarie 2027; datele firmei vor fi afișate aici înainte de prima comandă.</p>
 <p><a href="termeni.html">Termeni și condiții</a> · <a href="livrare-retur.html">Livrare și retur</a> · <a href="confidentialitate.html">Confidențialitate</a> · <a href="despre.html">Despre noi</a> · <a href="https://anpc.ro/ce-este-sal/" rel="noopener">ANPC – SAL</a> · <a href="https://consumer-redress.ec.europa.eu/" rel="noopener">Soluționarea online a litigiilor (UE)</a></p></div></footer>
+
+<div class="drawer" id="drawer" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+ <header><h2 id="cartTitle" style="margin:0">Coșul tău</h2><button type="button" class="x" id="closeCart" aria-label="Închide coșul">×</button></header>
+ <div id="cartBody"></div>
+</div></div>
 
 <script>
 {
@@ -202,16 +261,80 @@ const items=[
 ];
 const pos=a=>((a-3)/9*100).toFixed(1);
 document.getElementById("rows").innerHTML=items.map(i=>`<div class="row"><b title="${i.name}">${i.name.split(",")[0]}</b><div class="track"><span class="span${i.pick?" hot":""}" style="left:${pos(i.min)}%;width:${pos(i.max)-pos(i.min)}%"></span></div></div>`).join("");
+const SHIP=19.99, FREE=400, GIFT=14, PACK_OFF=.05; /* transport și ambalare, prag transport gratuit, ambalaj cadou, reducere pachete */
+const lei=n=>(Math.round(n*100)/100).toLocaleString("ro-RO",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" lei";
+const byId=Object.fromEntries(items.map(i=>[i.id,i]));
+const src=i=>i.img.startsWith("http")?i.img:"img/"+i.img;
+const short=i=>i.name.split(/[,(:]/)[0].trim();
+const rel={mag:"rach",glob:"stele",anat:"micro",stele:"tel",micro:"buz",mec:"salt",salt:"luna",luna:"salt",rach:"luna",chim:"chimtk",chimtk:"chim",circ:"salt",tel:"stele",buz:"micro"};
+const withHtml=i=>{const r=byId[rel[i.id]];return `<div class="with"><img src="${src(r)}" alt="" loading="lazy"><span>Merge bine cu: <b>${short(r)}</b>, ${r.price} lei</span><button type="button" data-add="${r.id}" aria-label="Adaugă ${short(r)} în coș">+ Adaugă</button></div>`};
+const packs=[
+ {id:"p-cerc",name:"Micul cercetător",ids:["micro","buz"],why:"Microscopul mare pentru acasă, cel de buzunar pentru parc."},
+ {id:"p-cer",name:"Cerul nopții",ids:["tel","stele"],why:"Harta cerului arată unde să îndrepți telescopul."},
+ {id:"p-lab",name:"Laboratorul de acasă",ids:["chim","chimtk"],why:"Experimente cu eprubete, apoi slime care strălucește."},
+ {id:"p-ing",name:"Primul inginer",ids:["salt","luna"],why:"O mașinuță cu apă sărată și un rover cu soare: două feluri de energie."}
+];
+packs.forEach(k=>{k.full=k.ids.reduce((a,x)=>a+byId[x].price,0);k.price=Math.round(k.full*(1-PACK_OFF))});
+const packById=Object.fromEntries(packs.map(k=>[k.id,k]));
+document.getElementById("packs").innerHTML=packs.map(k=>`<div class="pack"><span class="off5">−5%</span><div class="imgs">${k.ids.map(x=>`<img src="${src(byId[x])}" alt="${byId[x].name}" loading="lazy">`).join("")}</div><h3>${k.name}</h3><p>${k.ids.map(x=>short(byId[x])).join(" + ")}</p><p>${k.why}</p><div class="pr"><b>${lei(k.price)}</b><s>${lei(k.full)}</s></div><button type="button" class="btn" data-add="${k.id}">Adaugă pachetul</button></div>`).join("");
+document.getElementById("topbar").textContent=`Transport gratuit la comenzi peste ${FREE} lei · Retur în 14 zile · Ambalaj cadou cu felicitare`;
+document.getElementById("trust").innerHTML=[
+ ["Transport "+lei(SHIP),`Include ambalarea. Gratuit la comenzi peste ${FREE} lei.`],
+ ["Livrare în 1–3 zile","Prin curier, în toată România, din stocul din țară."],
+ ["Retur 14 zile","Te răzgândești? Ne scrii și îți dăm banii înapoi."],
+ ["Ambalaj cadou","Hârtie de cadou și felicitare, "+lei(GIFT)+", îl alegi în coș."]
+].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join("");
+document.getElementById("faq").innerHTML=[
+ ["Cât costă transportul?",`Transportul și ambalarea costă ${lei(SHIP)} pe comandă, oricâte produse ai. La comenzile de peste ${FREE} lei transportul e gratuit. Costul apare separat în coș, înainte să trimiți comanda.`],
+ ["Când ajunge coletul?","De obicei în 1–3 zile lucrătoare. Produsele pleacă dintr-un depozit din România."],
+ ["Pot plăti la livrare?","Da, plata ramburs la curier va fi disponibilă de la deschiderea comenzilor, în ianuarie 2027."],
+ ["Pot trimite jucăria direct celui care o primește?","Da. Pui adresa lui la comandă și alegi ambalajul cadou."],
+ ["Ce fac dacă nu se potrivește?","Ai 14 zile să ne scrii că vrei s-o returnezi. Pașii sunt pe pagina Livrare și retur."],
+ ["De ce scrieți și minusurile?","Ca să nu cumperi ceva care ajunge în sertar. Un părinte care a ales bine se întoarce."]
+].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 const grid=document.getElementById("grid");
 grid.innerHTML=items.map(i=>`<article class="card" data-min="${i.min}" data-max="${i.max}">
  <div class="ph"><img src="${i.img.startsWith("http")?i.img:"img/"+i.img}" alt="${i.name}" loading="lazy"><span class="age">${i.min}–${i.max} ani</span>${i.pick?`<span class="pick">${i.pick}</span>`:""}</div>
  <div class="body"><div class="brand">${i.brand}</div><h3>${i.name}</h3><p class="for">${i.for}</p>
  <ul class="pc">${i.p.map(x=>`<li class="p"><span>${x}</span></li>`).join("")}${i.m.map(x=>`<li class="m"><span>${x}</span></li>`).join("")}</ul>
- <div class="buy"><div class="price"><small>preț estimat</small>${i.price} lei</div><span class="btn off" aria-disabled="true">Din ianuarie</span></div></div></article>`).join("");
+ ${withHtml(i)}
+ <div class="buy"><div class="price"><small>preț estimat</small>${i.price} lei<span class="ship">+ transport ${lei(SHIP)}, gratuit peste ${FREE} lei</span></div><button type="button" class="btn" data-add="${i.id}">Adaugă în coș</button></div></div></article>`).join("");
 document.querySelector("#cmp tbody").innerHTML=items.map(i=>`<tr><td>${i.name}</td><td>${i.min}–${i.max} ani</td><td>${i.lang}</td><td>${i.bat}</td><td>${i.solo}</td><td class="n">${i.price} lei</td></tr>`).join("");
 const btns=[...document.querySelectorAll(".filters button")];
 const rng={"3":[3,5],"6":[6,8],"9":[9,12]};
 btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.setAttribute("aria-pressed",x===b));const f=b.dataset.f;grid.querySelectorAll(".card").forEach(c=>{if(f==="all"){c.hidden=false;return}const [a,z]=rng[f];c.hidden=!(+c.dataset.min<=z&&+c.dataset.max>=a)})}));
+let cart={};try{cart=JSON.parse(localStorage.getItem("rc-cart"))||{}}catch(e){}
+let gift=false;
+const info=id=>packById[id]?{name:"Pachet "+packById[id].name,price:packById[id].price,img:src(byId[packById[id].ids[0]])}:{name:byId[id].name,price:byId[id].price,img:src(byId[id])};
+const save=()=>{try{localStorage.setItem("rc-cart",JSON.stringify(cart))}catch(e){}};
+function render(){
+ const ids=Object.keys(cart).filter(id=>cart[id]>0&&(byId[id]||packById[id]));
+ const n=ids.reduce((a,id)=>a+cart[id],0);document.getElementById("cnt").textContent=n;
+ const sub=ids.reduce((a,id)=>a+info(id).price*cart[id],0);
+ const ship=sub>=FREE||!n?0:SHIP, g=gift&&n?GIFT:0;
+ const body=document.getElementById("cartBody");
+ if(!n){body.innerHTML=`<p>Coșul e gol. Adaugă o jucărie sau un pachet.</p>`;return}
+ const left=FREE-sub;
+ body.innerHTML=`<div>${left>0?`Mai adaugă <b>${lei(left)}</b> și transportul e gratuit.`:`<b>Ai transport gratuit.</b>`}<div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div></div>
+ ${ids.map(id=>{const x=info(id);return `<div class="line"><img src="${x.img}" alt=""><div><b>${x.name}</b><div class="qty"><button type="button" data-q="${id}" data-d="-1" aria-label="Scade">−</button><span>${cart[id]}</span><button type="button" data-q="${id}" data-d="1" aria-label="Crește">+</button></div></div><b>${lei(x.price*cart[id])}</b></div>`}).join("")}
+ <label class="gift"><input type="checkbox" id="giftChk" ${gift?"checked":""}><span><b>Ambalaj cadou cu felicitare, ${lei(GIFT)}</b><br>Hârtie de cadou și o felicitare cu mesajul tău.</span></label>
+ <div class="sum"><div><span>Produse</span><span>${lei(sub)}</span></div><div><span>Transport și ambalare</span><span>${ship?lei(ship):"gratuit"}</span></div>${g?`<div><span>Ambalaj cadou</span><span>${lei(g)}</span></div>`:""}<div class="tot"><span>Total</span><span>${lei(sub+ship+g)}</span></div></div>
+ <span class="btn off" aria-disabled="true">Comenzile se deschid în ianuarie 2027</span>
+ <p style="margin:0;font-size:14px;color:var(--soft)">Vrei să fii anunțat? Scrie-ne pe <a style="color:var(--lab)" href="https://www.facebook.com/profile.php?id=61597194361920">Facebook</a> și îți păstrăm lista.</p>`;
+}
+const drawer=document.getElementById("drawer");
+const openCart=()=>{drawer.hidden=false;document.getElementById("closeCart").focus()};
+const closeCart=()=>{drawer.hidden=true;document.getElementById("openCart").focus()};
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-add]");if(a){cart[a.dataset.add]=(cart[a.dataset.add]||0)+1;save();render();openCart();return}
+ const q=e.target.closest("[data-q]");if(q){cart[q.dataset.q]=Math.max(0,(cart[q.dataset.q]||0)+ +q.dataset.d);save();render();return}
+});
+document.addEventListener("change",e=>{if(e.target.id==="giftChk"){gift=e.target.checked;render()}});
+document.getElementById("openCart").onclick=openCart;
+document.getElementById("closeCart").onclick=closeCart;
+drawer.addEventListener("click",e=>{if(e.target===drawer)closeCart()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!drawer.hidden)closeCart()});
+render();
 }
 </script>
 </body>
