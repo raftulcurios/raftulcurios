@@ -173,16 +173,11 @@ footer .wrap{padding-block:22px}
 
 <main>
 <section class="hero" aria-roledescription="carusel" aria-label="Recomandări"><div class="slides" id="slides"></div><div class="dots" id="dots"></div></section>
-<section class="band"><div class="wrap head">
+<section class="band"><div class="wrap">
   <div>
     <h1>Jucării de știință care nu ajung în sertar, alese pe vârste</h1>
     <p class="lead">Vindem jucării de știință de la mărci cunoscute, care se joacă și după prima seară. La fiecare îți spunem pentru ce copil e potrivită și ce s-ar putea să nu-ți placă.</p>
     <p class="soon"><b>Comenzile se deschid în ianuarie 2027.</b> Poți face deja coșul ca să vezi totalul cu transport. Până atunci, scrie-ne pe <a href="https://www.facebook.com/profile.php?id=61597194361920">Facebook</a> și te anunțăm când poți comanda.</p>
-  </div>
-  <div class="ruler" aria-label="Vârsta potrivită pentru fiecare cadou">
-    <h3>Pentru ce vârstă e fiecare</h3>
-    <div class="rows" id="rows"></div>
-    <div class="scale"><span></span><div class="ticks"><span>3 ani</span><span>6</span><span>9</span><span>12 ani</span></div></div>
   </div>
 </div></section>
 
@@ -204,10 +199,7 @@ footer .wrap{padding-block:22px}
   <div class="packs" id="packs"></div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Pe scurt, unul lângă altul</h2>
-  <div class="scroll"><table id="cmp"><thead><tr><th>Cadou</th><th>Vârstă</th><th>Limbă</th><th>Baterii</th><th>Joacă singur?</th><th style="text-align:right">Preț</th></tr></thead><tbody></tbody></table></div>
-</div></section>
+
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Cum alegi fără să greșești</h2>
@@ -223,6 +215,10 @@ footer .wrap{padding-block:22px}
   <div id="faq"></div>
 </div></section>
 
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Toate jucăriile, unul lângă altul</h2>
+  <div class="scroll"><table id="cmp"><thead><tr><th>Cadou</th><th>Vârstă</th><th>Limbă</th><th>Baterii</th><th>Joacă singur?</th><th style="text-align:right">Preț</th></tr></thead><tbody></tbody></table></div>
+</div></section>
 </main>
 
 <footer><div class="wrap"><p>Raftul Curios · magazin online de jucării educative. Comenzile se deschid în ianuarie 2027; datele firmei vor fi afișate aici înainte de prima comandă.</p>
@@ -310,7 +306,7 @@ const items=[
   m:["O baterie AAA, nu e inclusă","Mărire mică față de un microscop de birou"],lang:"Fără text",bat:"1 × AAA",solo:"Da"}
 ];
 const pos=a=>((a-3)/9*100).toFixed(1);
-document.getElementById("rows").innerHTML=items.map(i=>`<div class="row"><b title="${i.name}">${i.name.split(",")[0]}</b><div class="track"><span class="span${i.pick?" hot":""}" style="left:${pos(i.min)}%;width:${pos(i.max)-pos(i.min)}%"></span></div></div>`).join("");
+void items.map(i=>`<div class="row"><b title="${i.name}">${i.name.split(",")[0]}</b><div class="track"><span class="span${i.pick?" hot":""}" style="left:${pos(i.min)}%;width:${pos(i.max)-pos(i.min)}%"></span></div></div>`).join("");
 const SHIP=19.99, FREE=400, GIFT=14, PACK_OFF=.05; /* transport și ambalare, prag transport gratuit, ambalaj cadou, reducere pachete */
 const lei=n=>(Math.round(n*100)/100).toLocaleString("ro-RO",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" lei";
 const byId=Object.fromEntries(items.map(i=>[i.id,i]));
